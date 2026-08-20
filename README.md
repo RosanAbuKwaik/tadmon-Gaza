@@ -1,16 +1,42 @@
-# React + Vite
+Tadmon Gaza is a field coordination platform built for emergency committees and volunteer teams in Gaza to record, track, and manage the distribution of in-kind humanitarian aid — clean water, food, medical supplies, and other essentials.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The core idea is simple: local initiatives and committees can report what aid they have available, track its distribution status in real time, and — most importantly — avoid duplicating support to the same region. By centralizing these reports, the platform helps prevent wasted resources and surfaces which areas are being under-served.
 
-Currently, two official plugins are available:
+Tech Stack
+React — component-based UI and state management
+Vite — fast development server and build tooling
+Lucide React — icon set used throughout the interface
+CSS-in-JS (scoped inline styles) — custom design system, no external CSS framework
+Browser LocalStorage — client-side persistence of reports between sessions
+Features
+Report submission — register a new aid report with initiative name, aid type, region, status, and details, with inline field validation.
+Duplicate detection — warns the user when a similar, still-active report already exists for the same region and aid type, before letting them confirm and submit anyway.
+Status tracking — each report cycles through three stages (Available → In Progress → Distributed) with a single click on its status badge.
+Search & filtering — filter the report feed by aid type or search by initiative name/region.
+Statistics dashboard — visual breakdown of reports by aid type, by status, and by most-active regions.
+Organizations directory — automatically aggregates all reporting initiatives, showing their total/active report counts, aid types, and covered regions, with the ability to drill into a specific organization's reports.
+Archive — completed ("Distributed") reports are automatically moved to a searchable archive, with the option to restore a report back to "In Progress."
+Persistent storage — all data is saved to the browser's LocalStorage so reports survive page reloads.
+Getting Started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Clone the repository:
 
-## React Compiler
+bash
+git clone https://github.com/RosanAbuKwaik/tadmon-Gaza.git
+cd tadmon-Gaza
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Install dependencies:
 
-## Expanding the ESLint configuration
+bash
+npm install
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Run the development server:
+
+bash
+npm run dev
+
+The app will be available at http://localhost:5174 (or the port shown in your terminal).
+
+Developer
+
+Rosan Abu Kwaik 📧 rosanabukwaik@gmail.com
