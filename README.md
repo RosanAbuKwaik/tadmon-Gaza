@@ -1,52 +1,50 @@
 # Tadmon Gaza — تضامن غزة
 
-**Tadmon Gaza** is a field coordination platform built for emergency committees and volunteer teams in Gaza to record, track, and manage the distribution of in-kind humanitarian aid — clean water, food, medical supplies, and other essentials.
+A prototype for recording in-kind aid reports and warning when two reports may cover the same need.
 
-The core idea is simple: local initiatives and committees can report what aid they have available, track its distribution status in real time, and — most importantly — avoid duplicating support to the same region. By centralizing these reports, the platform helps prevent wasted resources and surfaces which areas are being under-served.
+> **Prototype:** reports are saved in one browser only (LocalStorage). They are not shared between teams or devices.
 
-## Tech Stack
+[QA case study](qa/README.md) · [Run the QA example](qa/README.md#run-it)
 
-- **React** — component-based UI and state management
-- **Vite** — fast development server and build tooling
-- **Lucide React** — icon set used throughout the interface
-- **CSS-in-JS** (scoped inline styles) — custom design system, no external CSS framework
-- **Browser LocalStorage** — client-side persistence of reports between sessions
+![Duplicate warning, shown with made-up data](qa/images/duplicate-warning.png)
+
+## QA focus: the duplicate warning
+
+A wrong duplicate sends aid twice to one area while another waits, so this is the first thing I tested.
+
+| Case | Result |
+|---|---|
+| Same area and aid type: first submit warns, second adds one report | Pass |
+| Extra spaces or capital letters in the area | Pass |
+| The earlier report is already distributed: no warning | Pass |
+| Quick double-click on Submit | Pass, but only by luck |
+
+Why "by luck", and how pressing Enter twice skips the warning: [full case study](qa/README.md).
 
 ## Features
 
-- **Report submission** — register a new aid report with initiative name, aid type, region, status, and details, with inline field validation.
-- **Duplicate detection** — warns the user when a similar, still-active report already exists for the same region and aid type, before letting them confirm and submit anyway.
-- **Status tracking** — each report cycles through three stages (*Available → In Progress → Distributed*) with a single click on its status badge.
-- **Search & filtering** — filter the report feed by aid type or search by initiative name/region.
-- **Statistics dashboard** — visual breakdown of reports by aid type, by status, and by most-active regions.
-- **Organizations directory** — automatically aggregates all reporting initiatives, showing their total/active report counts, aid types, and covered regions, with the ability to drill into a specific organization's reports.
-- **Archive** — completed ("Distributed") reports are automatically moved to a searchable archive, with the option to restore a report back to "In Progress."
-- **Persistent storage** — all data is saved to the browser's LocalStorage so reports survive page reloads.
+- Add an aid report with name, aid type, area, status and details
+- Move a report through Available, In Progress and Distributed
+- Search and filter reports
+- See statistics, a list of organizations and an archive
 
-## Getting Started
+## Run the app
 
-Clone the repository:
+You need Node.js 22.13 or newer.
 
 ```bash
 git clone https://github.com/RosanAbuKwaik/tadmon-Gaza.git
 cd tadmon-Gaza
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Run the development server:
-
-```bash
 npm run dev
 ```
 
-The app will be available at `http://localhost:5174` (or the port shown in your terminal).
+Open the address shown in the terminal, usually `http://localhost:5173`.
+
+## Built with
+
+React, Vite and Lucide icons.
 
 ## Developer
 
-**Rosan Abu Kwaik**
-📧 rosanabukwaik@gmail.com
+Rosan Abukwaik · [LinkedIn](https://www.linkedin.com/in/rosanabukwaik)
