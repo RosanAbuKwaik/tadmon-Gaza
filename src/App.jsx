@@ -20,6 +20,7 @@ import {
   RotateCcw,
   Info,
 } from "lucide-react";
+import { toComparable } from "./arabicText";
 
 const STORAGE_KEY = "tadamon_gaza_reports_v1";
 
@@ -152,16 +153,12 @@ function validate(form) {
   return errors;
 }
 
-function normalize(str) {
-  return str.trim().toLowerCase();
-}
-
 function findPossibleDuplicate(reports, form) {
   return reports.find(
     (r) =>
       r.status !== "completed" &&
       r.aidType === form.aidType &&
-      normalize(r.region) === normalize(form.region)
+      toComparable(r.region) === toComparable(form.region)
   );
 }
 
@@ -493,26 +490,26 @@ export default function App() {
   const archivedReports = useMemo(() => reports.filter((r) => r.status === "completed"), [reports]);
 
   const filteredReports = useMemo(() => {
-    const query = search.trim().toLowerCase();
+    const query = toComparable(search);
     const source = orgFilter ? reports.filter((r) => r.initiativeName === orgFilter) : activeReports;
     return source.filter((r) => {
       const matchesCategory = activeCategory === "all" || r.aidType === activeCategory;
       const matchesQuery =
         !query ||
-        r.initiativeName.toLowerCase().includes(query) ||
-        r.region.toLowerCase().includes(query);
+        toComparable(r.initiativeName).includes(query) ||
+        toComparable(r.region).includes(query);
       return matchesCategory && matchesQuery;
     });
   }, [activeReports, reports, orgFilter, search, activeCategory]);
 
   const filteredArchive = useMemo(() => {
-    const query = search.trim().toLowerCase();
+    const query = toComparable(search);
     return archivedReports.filter((r) => {
       const matchesCategory = activeCategory === "all" || r.aidType === activeCategory;
       const matchesQuery =
         !query ||
-        r.initiativeName.toLowerCase().includes(query) ||
-        r.region.toLowerCase().includes(query);
+        toComparable(r.initiativeName).includes(query) ||
+        toComparable(r.region).includes(query);
       return matchesCategory && matchesQuery;
     });
   }, [archivedReports, search, activeCategory]);

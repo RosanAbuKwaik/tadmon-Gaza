@@ -17,6 +17,7 @@ A wrong duplicate sends aid twice to one area while another waits, so this is th
 | Same area and aid type: first submit warns, second adds one report | Pass |
 | Extra spaces or capital letters in the area | Pass |
 | The earlier report is already distributed: no warning | Pass |
+| Same area in another Arabic spelling, such as `غزة` and `غزه` | Pass after a fix |
 | Quick double-click on Submit | Pass, but only by luck |
 
 Why "by luck", and how pressing Enter twice skips the warning: [full case study](qa/README.md).
